@@ -7,23 +7,35 @@
     <div class="ph"><h1>About me</h1>{% for text in about.intro %}<p>{{ text }}</p>{% endfor %}</div>
 
     <div class="sec"><span class="label">Experience</span></div>
-    {% for job in about.experience %}
-    <div class="job">
-      <div class="when">{{ job.when }}</div>
-      <div><h3>{{ job.title }}</h3><div class="org">{{ job.org }}</div>
+    <div class="steps">
+      {% for job in about.experience %}
+      <div class="step">
+        <i class="nd{% if loop.first %} cur{% endif %}"></i>
+        <div class="when">{{ job.when }}</div>
+        <h3>{{ job.title }}</h3><div class="org">{{ job.org }}</div>
         <ul>{% for point in job.points %}<li>{{ point }}</li>{% endfor %}</ul>
         {% if job.stack %}<div class="tags">{% for s in job.stack %}<span class="tag">{{ s }}</span>{% endfor %}</div>{% endif %}
       </div>
+      {% endfor %}
     </div>
-    {% endfor %}
 
     <div class="sec"><span class="label">What I work with</span></div>
-    <div class="pane gap"><table class="t">{% for label, text in about.skills %}<tr><td>{{ label }}</td><td>{{ text }}</td></tr>{% endfor %}</table></div>
+    <div class="skills">
+      {% for label, items in about.skills %}
+      <div class="skill"><span class="label">{{ label }}</span><div class="tags">{% for s in items %}<span class="tag">{{ s }}</span>{% endfor %}</div></div>
+      {% endfor %}
+    </div>
 
     <div class="sec"><span class="label">Education</span></div>
-    {% for e in about.education %}
-    <div class="job"><div class="when">{{ e.when }}</div><div><h3>{{ e.title }}</h3><div class="org">{{ e.org }}{% if e.link %} · <a class="link" href="{{ e.link }}" target="_blank" rel="noopener">{{ e.link_text }}</a>{% endif %}</div></div></div>
-    {% endfor %}
+    <div class="steps">
+      {% for e in about.education %}
+      <div class="step">
+        <i class="nd"></i>
+        <div class="when">{{ e.when }}</div>
+        <h3>{{ e.title }}</h3><div class="org">{{ e.org }}{% if e.link %} · <a class="link" href="{{ e.link }}" target="_blank" rel="noopener">{{ e.link_text }}</a>{% endif %}</div>
+      </div>
+      {% endfor %}
+    </div>
   </div>
 
   <aside class="side">

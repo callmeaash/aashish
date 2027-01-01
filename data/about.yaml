@@ -19,11 +19,12 @@ experience:
     points:
       - Built a stock portfolio dashboard for a client in Germany with Streamlit and Plotly, cleaning their trading data with Pandas.
 skills:
-  - [languages, "Python, SQL, Bash"]
-  - [cloud, "AWS (S3, Lambda, Step Functions, EventBridge, CloudWatch, Glue, Redshift), Docker, Git, CI/CD, Linux"]
-  - [pipelines, "PySpark, Airflow, Kafka, dbt"]
-  - [databases, "PostgreSQL and PostGIS, DuckDB, MongoDB, SQLite"]
-  - [collecting data, "REST APIs, requests, BeautifulSoup, Playwright, Selenium"]
+  - [languages, [Python, SQL, Bash]]
+  - [aws, [S3, Lambda, Step Functions, EventBridge, CloudWatch, Glue, Redshift]]
+  - [pipelines, [PySpark, Airflow, Kafka, dbt]]
+  - [databases, [PostgreSQL, PostGIS, DuckDB, MongoDB, SQLite]]
+  - [tools, [Docker, Git, CI/CD, Linux]]
+  - [collecting data, [REST APIs, requests, BeautifulSoup, Playwright, Selenium]]
 education:
   - when: 2023 to 2027
     title: Bachelor of Computer Application

@@ -1,7 +1,7 @@
 ---
 title: How an S3 upload starts a Glue job
 date: 2027-01-01
-summary: S3 cannot start a Glue job directly, and neither can an EventBridge rule. The upload becomes an event, a rule matches it, and the rule starts a Glue workflow that runs the job. The full path, with the settings that are easy to miss.
+summary: S3 can't start a Glue job by itself. The path goes through EventBridge and a Glue workflow, with a few settings that are easy to miss.
 tags: [aws, s3, eventbridge, glue]
 ---
 

@@ -129,6 +129,11 @@ def load(drafts):
     topics = sorted(topics.values(), key=lambda t: (-len(t["posts"]), t["name"]))
     projects = yaml.safe_load((ROOT / "data" / "projects.yaml").read_text(encoding="utf-8"))
     for pr in projects:
+        pr["repo"] = str(pr.get("code", "")).rstrip("/").split("/")[-1] or slug(pr["title"])
+        readme = ROOT / "projects" / f"{pr['repo']}.md"
+        pr["url"] = f"/projects/{pr['repo']}/" if readme.exists() else ""
+        pr["body"], pr["sections"] = render(readme.read_text(encoding="utf-8-sig")) if readme.exists() else ("", [])
+        pr["body"] = Markup(pr["body"])
         pr["posts"] = next((len(t["posts"]) for t in topics if t["name"] == str(pr.get("tag", "")).lower()), 0)
     about = yaml.safe_load((ROOT / "data" / "about.yaml").read_text(encoding="utf-8"))
     return site, posts, topics, projects, about
@@ -176,18 +181,21 @@ def build(drafts=False):
     for p in posts:
         page(p["url"], "post.html", nav="blog", post=p)
     page("/projects/", "projects.html", nav="projects", projects=projects)
+    for pr in projects:
+        if pr["url"]:
+            page(pr["url"], "project.html", nav="projects", project=pr)
     page("/about/", "about.html", nav="about", about=about, latest=posts[:3])
     page("/404.html", "missing.html", nav="")
     (OUT / "feed.xml").write_text(feed(site, posts), encoding="utf-8")
     (OUT / "search.json").write_text(json.dumps([{"t": p["title"], "s": p["summary"], "u": p["url"], "d": p["date"].strftime("%b %d, %Y"), "k": " ".join(t["name"] for t in p["tags"])} for p in posts]), encoding="utf-8")
-    addresses = ["/", "/topics/", "/projects/", "/about/"] + [p["url"] for p in posts] + [t["url"] for t in topics]
+    addresses = ["/", "/topics/", "/projects/", "/about/"] + [p["url"] for p in posts] + [t["url"] for t in topics] + [pr["url"] for pr in projects if pr["url"]]
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="utf-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{site['url']}{a}</loc></url>" for a in addresses) + "</urlset>", encoding="utf-8")
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {site['url']}/sitemap.xml\n", encoding="utf-8")
     return len(posts)
 
 
 def stamp():
-    return max((f.stat().st_mtime for d in ("blog", "data", "templates", "static") for f in (ROOT / d).rglob("*") if f.is_file()), default=0)
+    return max((f.stat().st_mtime for d in ("blog", "projects", "data", "templates", "static") for f in (ROOT / d).rglob("*") if f.is_file()), default=0)
 
 
 def serve(port=8400):

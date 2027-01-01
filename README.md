@@ -10,7 +10,7 @@ Add a file to `blog/`, named `2027-01-31-short-name.md`:
 ---
 title: The title
 date: 2027-01-31
-summary: One or two sentences shown in the list of posts.
+summary: One sentence shown in the list of posts.
 tags: [aws, s3]
 ---
 
@@ -20,7 +20,7 @@ The first paragraph is shown a little larger.
 ...
 ```
 
-The first tag is the main topic. Add `draft: true` to keep a post out of the published site.
+Keep the summary to one sentence of about 100 to 150 characters; the list cuts longer ones off. The first tag is the main topic. Add `draft: true` to keep a post out of the published site.
 Inside a post:
 
 - A pipeline diagram: a block that opens with three backticks and `flow`. Steps are split by `>`, a `*` marks the important step, text in brackets is shown small, and lines after the first become the caption. Example line: `S3 (raw/) > *EventBridge (rule) > Glue job (clean)`
@@ -41,6 +41,7 @@ Open http://127.0.0.1:8400. The page rebuilds when a file changes, and drafts ar
 | Folder | What is in it |
 |---|---|
 | `blog/` | The posts, one Markdown file each |
+| `projects/` | One Markdown file per project page, named like its repository (`weather-streaming.md`) |
 | `data/` | Name and links (`site.yaml`), the About page (`about.yaml`), projects (`projects.yaml`) |
 | `templates/` | The HTML of each kind of page |
 | `static/` | Styles, fonts, script, pictures (`img/`), the resume PDF |
