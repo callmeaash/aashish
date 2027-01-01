@@ -55,4 +55,11 @@ python -m venv .venv
 
 ## Publish
 
-A push to `main` on GitHub builds and publishes the site (`.github/workflows/publish.yml`).
+Cloudflare Pages builds and publishes the site on every push to `main`.
+
+| Setting in Cloudflare | Value |
+|---|---|
+| Build command | `pip install -r requirements.txt && python build.py` |
+| Build output directory | `_site` |
+
+The Python version comes from `.python-version`.

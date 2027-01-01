@@ -183,9 +183,6 @@ def build(drafts=False):
     addresses = ["/", "/topics/", "/projects/", "/about/"] + [p["url"] for p in posts] + [t["url"] for t in topics]
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="utf-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{site['url']}{a}</loc></url>" for a in addresses) + "</urlset>", encoding="utf-8")
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {site['url']}/sitemap.xml\n", encoding="utf-8")
-    if site.get("domain"):
-        (OUT / "CNAME").write_text(site["domain"] + "\n", encoding="utf-8")
-    (OUT / ".nojekyll").write_text("", encoding="utf-8")
     return len(posts)
 
 
