@@ -55,11 +55,11 @@ python -m venv .venv
 
 ## Publish
 
-Cloudflare Pages builds and publishes the site on every push to `main`.
+Cloudflare builds and publishes the site on every push to `main`.
 
 | Setting in Cloudflare | Value |
 |---|---|
 | Build command | `pip install -r requirements.txt && python build.py` |
-| Build output directory | `_site` |
+| Deploy command | `npx wrangler deploy` |
 
-The Python version comes from `.python-version`.
+`wrangler.jsonc` tells Cloudflare to serve the `_site` folder. The Python version comes from `.python-version`.
