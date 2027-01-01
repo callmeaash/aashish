@@ -1,17 +1,18 @@
 {% extends "base.html" %}
 {% from "parts.html" import archive %}
-{% block title %}Topics · {{ site.name }}{% endblock %}
+{% block title %}{% if topic %}{{ topic.name }}{% else %}Topics{% endif %} · {{ site.name }}{% endblock %}
 {% block main %}
-<div class="ph"><h1>Topics</h1><p>Every post, by subject and by month.</p></div>
-{% if total %}
-<div class="pane top-gap">
-  <div class="pane-h"><span class="label">By topic</span><span class="n">{{ total }} post{{ "" if total == 1 else "s" }}</span></div>
-  {% for t in topics %}
-  <a class="topic" href="{{ t.url }}"><span><i class="dot" style="background:var(--c-{{ t.colour or 'orch' }})"></i>&nbsp; {{ t.name }}</span><span class="barx"><i style="width:{{ (100 * t.posts|length / most)|round|int }}%;background:var(--c-{{ t.colour or 'orch' }})"></i></span><span class="n">{{ t.posts|length }}</span></a>
-  {% endfor %}
+<div class="one">
+  <div class="ph"><h1>Topics</h1><p>Every post, by subject and by month.</p></div>
+  {% if total %}
+  <div class="cloud">
+    <a class="tag big{% if not topic %} on{% endif %}" href="/topics/">all <b>{{ total }}</b></a>
+    {% for t in topics %}<a class="tag big{% if topic and t.name == topic.name %} on{% endif %}" href="{{ t.url }}"><i class="dot" style="background:var(--c-{{ t.colour or 'orch' }})"></i>{{ t.name }} <b>{{ t.posts|length }}</b></a>{% endfor %}
+  </div>
+  <div class="sec"><span class="label">{% if topic %}Posts on {{ topic.name }}{% else %}All posts{% endif %}</span><span class="n">{{ shown }} post{{ "" if shown == 1 else "s" }}</span></div>
+  {{ archive(months) }}
+  {% else %}
+  <p class="empty">The first post is on its way.</p>
+  {% endif %}
 </div>
-{{ archive(months) }}
-{% else %}
-<p class="empty">The first post is on its way.</p>
-{% endif %}
 {% endblock %}

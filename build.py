@@ -175,9 +175,9 @@ def build(drafts=False):
         target.write_text(env.get_template(template).render(**shared, address=address, **context), encoding="utf-8")
 
     page("/", "home.html", nav="blog", months=months(posts[:site.get("home_posts", 12)]), shown=min(len(posts), site.get("home_posts", 12)))
-    page("/topics/", "topics.html", nav="topics", months=months(posts), most=max((len(t["posts"]) for t in topics), default=1))
+    page("/topics/", "topics.html", nav="topics", topic=None, months=months(posts), shown=len(posts))
     for t in topics:
-        page(t["url"], "topic.html", nav="topics", topic=t, months=months(t["posts"]))
+        page(t["url"], "topics.html", nav="topics", topic=t, months=months(t["posts"]), shown=len(t["posts"]))
     for p in posts:
         page(p["url"], "post.html", nav="blog", post=p)
     page("/projects/", "projects.html", nav="projects", projects=projects)

@@ -17,11 +17,19 @@
 
 {% macro archive(months) %}
 {% for label, posts in months %}
-<div class="sec"><span class="label">{{ label }}</span></div>
-<div class="pane gap">
+<div class="month">{{ label }}</div>
+<div class="rows">
   {% for p in posts %}
-  <a class="arch" href="{{ p.url }}"><span class="d">{{ p.date|day }}</span><span>{{ p.title }}</span><span class="r">{{ p.tags[0].name if p.tags else "" }}</span></a>
+  <a class="arch" href="{{ p.url }}"><span class="d">{{ p.date|day }}</span><span class="tt">{{ p.title }}</span><span class="r">{{ p.tags[:3]|map(attribute="name")|join(" · ") }}</span></a>
   {% endfor %}
 </div>
 {% endfor %}
+{% endmacro %}
+
+{% macro hello(site) %}
+<section class="hello">
+  <h1>{{ site.name }}</h1>
+  <div class="role">{{ site.role }}<i></i></div>
+  <p>{{ site.intro }}</p>
+</section>
 {% endmacro %}

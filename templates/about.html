@@ -39,20 +39,16 @@
   </div>
 
   <aside class="side">
-    <div class="pane"><div class="pane-h"><span class="label">Reach me</span></div>
-      <table class="t">
-        <tr><td>email</td><td><a class="link" href="mailto:{{ site.email }}">{{ site.email }}</a></td></tr>
-        <tr><td>github</td><td><a class="link" href="{{ site.github }}" target="_blank" rel="noopener">{{ site.github.rstrip("/").split("/")[-1] }}</a></td></tr>
-        <tr><td>linkedin</td><td><a class="link" href="{{ site.linkedin }}" target="_blank" rel="noopener">profile</a></td></tr>
-        <tr><td>where</td><td>{{ about.where }}</td></tr>
-      </table>
-      {% if about.resume %}<div class="pane-b line"><a class="btn primary" href="{{ about.resume }}" target="_blank" rel="noopener">Download resume (PDF)</a></div>{% endif %}
+    <div class="contact">
+      <div class="cmd"><span class="pr">$</span> cat contact.yaml<i></i></div>
+      <div class="yaml">
+        <span class="k">email:</span><a href="mailto:{{ site.email }}">{{ site.email }}</a>
+        <span class="k">github:</span><a href="{{ site.github }}" target="_blank" rel="noopener">{{ site.github.rstrip("/").split("/")[-1] }}</a>
+        <span class="k">linkedin:</span><a href="{{ site.linkedin }}" target="_blank" rel="noopener">{{ site.linkedin.rstrip("/").split("/")[-1] }}</a>
+        <span class="k">location:</span><span>{{ about.where }}</span>
+        {% if about.resume %}<span class="k">resume:</span><a class="dl" href="{{ about.resume }}" target="_blank" rel="noopener">download.pdf</a>{% endif %}
+      </div>
     </div>
-    {% if latest %}
-    <div class="pane"><div class="pane-h"><span class="label">Latest posts</span></div>
-      <div class="pane-b list">{% for p in latest %}<a class="link" href="{{ p.url }}">{{ p.title }}</a>{% endfor %}</div>
-    </div>
-    {% endif %}
   </aside>
 </div>
 {% endblock %}
