@@ -21,7 +21,12 @@ The first paragraph is shown a little larger.
 ```
 
 The first tag is the main topic. Add `draft: true` to keep a post out of the published site.
-`blog/2027-01-01-sample-post.md` shows diagrams, code, tables and pictures.
+Inside a post:
+
+- A pipeline diagram: a block that opens with three backticks and `flow`. Steps are split by `>`, a `*` marks the important step, text in brackets is shown small, and lines after the first become the caption. Example line: `S3 (raw/) > *EventBridge (rule) > Glue job (clean)`
+- Code: three backticks and the language. Text after the language becomes the title of the block, as in `python load.py`.
+- Pictures: put the file in `static/img` and write `![what it shows](/static/img/name.png)`.
+- `##` starts a section. Sections are listed under "On this page".
 
 ## See it
 
