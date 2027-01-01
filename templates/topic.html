@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% from "parts.html" import entries %}
+{% block title %}{{ topic.name }} · {{ site.name }}{% endblock %}
+{% block main %}
+<div class="one">
+  <div class="crumb"><a href="/topics/">topics</a><span>/</span><span>{{ topic.name }}</span></div>
+  <div class="ph"><h1>{{ topic.name }}</h1><p>{{ topic.posts|length }} post{{ "" if topic.posts|length == 1 else "s" }} on this topic.</p></div>
+  <div class="filter"><span class="label">Topic</span><a class="tag" href="/">all <b>{{ total }}</b></a>{% for t in topics[:8] %}<a class="tag{% if t.name == topic.name %} on{% endif %}" href="{{ t.url }}">{{ t.name }} <b>{{ t.posts|length }}</b></a>{% endfor %}</div>
+  {{ entries(months) }}
+</div>
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}About · {{ site.name }}{% endblock %}
+{% block description %}{{ about.intro[0] }}{% endblock %}
+{% block main %}
+<div class="cols">
+  <div>
+    <div class="ph"><h1>About me</h1>{% for text in about.intro %}<p>{{ text }}</p>{% endfor %}</div>
+
+    <div class="sec"><span class="label">Experience</span></div>
+    {% for job in about.experience %}
+    <div class="job">
+      <div class="when">{{ job.when }}</div>
+      <div><h3>{{ job.title }}</h3><div class="org">{{ job.org }}</div>
+        <ul>{% for point in job.points %}<li>{{ point }}</li>{% endfor %}</ul>
+        {% if job.stack %}<div class="tags">{% for s in job.stack %}<span class="tag">{{ s }}</span>{% endfor %}</div>{% endif %}
+      </div>
+    </div>
+    {% endfor %}
+
+    <div class="sec"><span class="label">What I work with</span></div>
+    <div class="pane gap"><table class="t">{% for label, text in about.skills %}<tr><td>{{ label }}</td><td>{{ text }}</td></tr>{% endfor %}</table></div>
+
+    <div class="sec"><span class="label">Education</span></div>
+    {% for e in about.education %}
+    <div class="job"><div class="when">{{ e.when }}</div><div><h3>{{ e.title }}</h3><div class="org">{{ e.org }}{% if e.link %} · <a class="link" href="{{ e.link }}" target="_blank" rel="noopener">{{ e.link_text }}</a>{% endif %}</div></div></div>
+    {% endfor %}
+  </div>
+
+  <aside class="side">
+    <div class="pane"><div class="pane-h"><span class="label">Reach me</span></div>
+      <table class="t">
+        <tr><td>email</td><td><a class="link" href="mailto:{{ site.email }}">{{ site.email }}</a></td></tr>
+        <tr><td>github</td><td><a class="link" href="{{ site.github }}" target="_blank" rel="noopener">{{ site.github.rstrip("/").split("/")[-1] }}</a></td></tr>
+        <tr><td>linkedin</td><td><a class="link" href="{{ site.linkedin }}" target="_blank" rel="noopener">profile</a></td></tr>
+        <tr><td>where</td><td>{{ about.where }}</td></tr>
+      </table>
+      {% if about.resume %}<div class="pane-b line"><a class="btn primary" href="{{ about.resume }}" target="_blank" rel="noopener">Download resume (PDF)</a></div>{% endif %}
+    </div>
+    {% if latest %}
+    <div class="pane"><div class="pane-h"><span class="label">Latest posts</span></div>
+      <div class="pane-b list">{% for p in latest %}<a class="link" href="{{ p.url }}">{{ p.title }}</a>{% endfor %}</div>
+    </div>
+    {% endif %}
+  </aside>
+</div>
+{% endblock %}

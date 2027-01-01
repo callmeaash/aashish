@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{{ site.name }}{% endblock %}</title>
+<meta name="description" content="{% block description %}{{ site.intro }}{% endblock %}">
+<meta property="og:title" content="{{ self.title() }}">
+<meta property="og:description" content="{{ self.description() }}">
+<meta property="og:type" content="{% block kind %}website{% endblock %}">
+<meta property="og:url" content="{{ site.url }}{{ address }}">
+<link rel="canonical" href="{{ site.url }}{{ address }}">
+<link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="{{ site.name }}" href="/feed.xml">
+<link rel="stylesheet" href="/static/fonts/fonts.css">
+<link rel="stylesheet" href="/static/site.css">
+<script>document.documentElement.dataset.theme = localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");</script>
+</head>
+<body>
+<header class="top">
+  <div class="in">
+    <a class="brand" href="/"><i></i>{{ site.name|lower }}</a>
+    <nav class="nav">{% for key, label, url in menu %}<a href="{{ url }}"{% if key == nav %} class="on"{% endif %}>{{ label }}</a>{% endfor %}</nav>
+    <div class="find">
+      <input id="find" type="search" placeholder="Search the blog" autocomplete="off" aria-label="Search the blog"><kbd>/</kbd>
+      <div class="found pane" id="found" hidden></div>
+    </div>
+    <button class="mode" id="mode" type="button" aria-label="Switch between light and dark"></button>
+  </div>
+</header>
+<main class="page">
+{% block main %}{% endblock %}
+</main>
+<footer class="foot">
+  <div class="in"><span>{{ site.domain }}</span><a href="/feed.xml">rss</a><a href="{{ site.github }}" target="_blank" rel="noopener">github</a><a href="{{ site.linkedin }}" target="_blank" rel="noopener">linkedin</a><a href="mailto:{{ site.email }}">email</a></div>
+</footer>
+<script src="/static/site.js" defer></script>
+</body>
+</html>

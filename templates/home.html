@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% from "parts.html" import entries %}
+{% block main %}
+<div class="one">
+  <section class="hello">
+    <h1>{{ site.name }}</h1>
+    <p>{{ site.intro }}</p>
+    <div class="links"><a class="link" href="/about/">about me</a><a class="link" href="{{ site.github }}" target="_blank" rel="noopener">github</a><a class="link" href="{{ site.linkedin }}" target="_blank" rel="noopener">linkedin</a><a class="link" href="mailto:{{ site.email }}">email</a></div>
+  </section>
+  {% if total %}
+  <div class="filter"><span class="label">Topic</span><a class="tag on" href="/">all <b>{{ total }}</b></a>{% for t in topics[:8] %}<a class="tag" href="{{ t.url }}">{{ t.name }} <b>{{ t.posts|length }}</b></a>{% endfor %}</div>
+  {{ entries(months) }}
+  {% if total > shown %}<p class="more"><a class="link mono" href="/topics/">All {{ total }} posts</a></p>{% endif %}
+  {% else %}
+  <div class="filter"></div>
+  <p class="empty">The first post is on its way.</p>
+  {% endif %}
+</div>
+{% endblock %}

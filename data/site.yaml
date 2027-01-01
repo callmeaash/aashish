@@ -1,0 +1,19 @@
+name: Aashish Bogati
+domain: aashishbogati.com.np
+url: https://aashishbogati.com.np
+intro: Data engineer in Kathmandu. I write about building and maintaining data pipelines, and the infrastructure that keeps them running.
+github: https://github.com/callmeaash
+linkedin: https://www.linkedin.com/in/aashish-bogati-1304332b9/
+email: aashishbogati9@gmail.com
+home_posts: 12
+
+# Colour of the dot next to a topic: sql, stream, model, spark, lake or orch
+topics:
+  aws: lake
+  sql: sql
+  airflow: orch
+  modeling: model
+  kafka: stream
+  python: spark
+  dbt: model
+  docker: orch

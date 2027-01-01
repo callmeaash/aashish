@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Projects · {{ site.name }}{% endblock %}
+{% macro card(p) %}
+<div class="pane proj{% if p.now %} now{% endif %}">
+  <span class="label{% if p.now %} sig{% endif %}">{{ "Building now" if p.now else p.year }}</span>
+  <h3>{{ p.title }}</h3>
+  <p>{{ p.text }}</p>
+  <div class="tags">{% for s in p.stack %}<span class="tag">{{ s }}</span>{% endfor %}</div>
+  <div class="foot2">
+    {% if p.code %}<a class="link" href="{{ p.code }}" target="_blank" rel="noopener">code</a>{% endif %}
+    {% if p.live %}<a class="link" href="{{ p.live }}" target="_blank" rel="noopener">open it</a>{% endif %}
+    {% if p.posts %}<a class="link" href="/topics/{{ p.tag }}/">{{ p.posts }} post{{ "" if p.posts == 1 else "s" }}</a>{% endif %}
+  </div>
+</div>
+{% endmacro %}
+{% block main %}
+<div class="ph"><h1>Projects</h1><p>My own projects. Each "code" link opens the repository on GitHub.</p></div>
+<div class="top-gap">
+  {% for p in projects if p.now %}{{ card(p) }}{% endfor %}
+</div>
+<div class="grid2 gap16">
+  {% for p in projects if not p.now %}{{ card(p) }}{% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% from "parts.html" import tag %}
+{% block title %}{{ post.title }} · {{ site.name }}{% endblock %}
+{% block description %}{{ post.summary }}{% endblock %}
+{% block kind %}article{% endblock %}
+{% block main %}
+<div class="read">
+  <article>
+    <div class="crumb"><a href="/">blog</a><span>/</span><span>{{ post.date.year }}</span><span>/</span><span>{{ post.slug }}</span></div>
+    <h1>{{ post.title }}</h1>
+    <div class="meta"><span>{{ post.date|long }}</span><span>·</span><span>{{ post.minutes }} min read</span>{% if post.tags %}<span>·</span>{% for t in post.tags %}{{ tag(t) }}{% endfor %}{% endif %}{% if post.draft %}<span class="draft">draft, not published</span>{% endif %}</div>
+    <div class="doc">
+{{ post.body }}
+    </div>
+    <div class="next">
+      {% if post.older %}<a class="pane" href="{{ post.older.url }}"><span class="label">Older</span><b>{{ post.older.title }}</b></a>{% else %}<span></span>{% endif %}
+      {% if post.newer %}<a class="pane right" href="{{ post.newer.url }}"><span class="label">Newer</span><b>{{ post.newer.title }}</b></a>{% endif %}
+    </div>
+  </article>
+  {% if post.sections|length > 1 %}
+  <nav class="toc"><span class="label">On this page</span>{% for id, text in post.sections %}<a href="#{{ id }}">{{ text }}</a>{% endfor %}</nav>
+  {% endif %}
+</div>
+{% endblock %}

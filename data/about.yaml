@@ -1,0 +1,35 @@
+intro:
+  - I am Aashish, a data engineer based in Kathmandu, Nepal. I build and maintain data pipelines and the infrastructure that keeps them running, taking data from scattered raw sources to clean, reliable tables that teams can trust.
+  - "I care about pipelines that are easy to operate: automated, checked at every step, and documented well enough that a failure at night is quick to trace and fix."
+  - I am in the final year of a Bachelor of Computer Application at Tribhuvan University. On the blog I write about building and maintaining data pipelines and the infrastructure behind them.
+where: Kathmandu, Nepal
+resume: /static/resume.pdf
+experience:
+  - when: May 2026 to now
+    title: Data Engineer Intern
+    org: Climate Clean Solutions & LowPropTax · remote, California
+    points:
+      - Built pipelines in bronze, silver and gold layers on S3 that bring about 30 federal and state sources into one shape, run by Lambda, Step Functions and EventBridge.
+      - Explored county assessor roll data with SQL to find patterns, check quality and trace the cause of odd values.
+      - Look after the S3 data lake and the Lambda functions, read CloudWatch logs when a job fails, and write up each fix.
+    stack: [AWS, S3, Lambda, Step Functions, SQL]
+  - when: "2024"
+    title: Data Analyst
+    org: Freelance · remote
+    points:
+      - Built a stock portfolio dashboard for a client in Germany with Streamlit and Plotly, cleaning their trading data with Pandas.
+skills:
+  - [languages, "Python, SQL, Bash"]
+  - [cloud, "AWS (S3, Lambda, Step Functions, EventBridge, CloudWatch, Glue, Redshift), Docker, Git, CI/CD, Linux"]
+  - [pipelines, "PySpark, Airflow, Kafka, dbt"]
+  - [databases, "PostgreSQL and PostGIS, DuckDB, MongoDB, SQLite"]
+  - [collecting data, "REST APIs, requests, BeautifulSoup, Playwright, Selenium"]
+education:
+  - when: 2023 to 2027
+    title: Bachelor of Computer Application
+    org: Patan Multiple Campus, Tribhuvan University · Lalitpur
+  - when: "2025"
+    title: Associate Data Engineer
+    org: DataCamp
+    link: https://www.datacamp.com/certificate/DEA0015599837438
+    link_text: see the certificate

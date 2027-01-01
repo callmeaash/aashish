@@ -1,0 +1,25 @@
+# tag: posts with this tag are counted and linked on the project card
+- title: Lineage
+  now: true
+  text: A learning hub for data engineers. 234 topics at three levels, SQL practice that runs in the browser, incidents to investigate, and an AWS playground that shows the bill for the design you draw.
+  stack: [Python, FastAPI, DuckDB, SQLite, JavaScript]
+  code: https://github.com/callmeaash/lineage
+  tag: lineage
+- title: NEPSE stock market pipeline
+  year: 2025
+  text: A scheduled Airflow job that checks the source first, fetches daily prices for each symbol, computes EMA, RSI and MACD, and loads PostgreSQL.
+  stack: [Airflow, Pandas, PostgreSQL, Docker]
+  code: https://github.com/callmeaash/nepse_etl_pipeline
+  tag: nepse
+- title: Portfolio performance
+  year: 2025
+  text: Trades and prices modelled in dbt on DuckDB into daily profit, monthly and per symbol tables, with tests, shown in a Streamlit dashboard.
+  stack: [dbt, DuckDB, Streamlit, Plotly]
+  code: https://github.com/callmeaash/portfolio-performance
+  tag: portfolio
+- title: Real-time weather stream
+  year: 2025
+  text: Live weather readings for several cities sent as Kafka events and saved to PostgreSQL by a consumer. Everything runs with Docker Compose.
+  stack: [Kafka, Python, PostgreSQL, Docker]
+  code: https://github.com/callmeaash/weather-streaming
+  tag: weather

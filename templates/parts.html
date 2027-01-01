@@ -1,0 +1,27 @@
+{% macro tag(t) %}<a class="tag" href="{{ t.url }}">{% if t.colour %}<i class="dot" style="background:var(--c-{{ t.colour }})"></i>{% endif %}{{ t.name }}</a>{% endmacro %}
+
+{% macro entries(months) %}
+{% for label, posts in months %}
+<div class="month">{{ label }}</div>
+{% for p in posts %}
+<article class="entry">
+  <div class="d"><b>{{ p.date|day }}</b>{{ p.date|weekday }}</div>
+  <div>
+    <a href="{{ p.url }}"><h2>{{ p.title }}{% if p.draft %} <span class="draft">draft</span>{% endif %}</h2><p>{{ p.summary }}</p></a>
+    {% if p.tags %}<div class="meta">{% for t in p.tags %}{{ tag(t) }}{% endfor %}</div>{% endif %}
+  </div>
+</article>
+{% endfor %}
+{% endfor %}
+{% endmacro %}
+
+{% macro archive(months) %}
+{% for label, posts in months %}
+<div class="sec"><span class="label">{{ label }}</span></div>
+<div class="pane gap">
+  {% for p in posts %}
+  <a class="arch" href="{{ p.url }}"><span class="d">{{ p.date|day }}</span><span>{{ p.title }}</span><span class="r">{{ p.tags[0].name if p.tags else "" }}</span></a>
+  {% endfor %}
+</div>
+{% endfor %}
+{% endmacro %}
