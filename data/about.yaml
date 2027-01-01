@@ -1,7 +1,7 @@
 intro:
   - I am Aashish, a data engineer based in Kathmandu, Nepal. I build and maintain data pipelines and the infrastructure that keeps them running, taking data from scattered raw sources to clean, reliable tables that teams can trust.
   - "I care about pipelines that are easy to operate: automated, checked at every step, and documented well enough that a failure at night is quick to trace and fix."
-  - I am in the final year of a Bachelor of Computer Application at Tribhuvan University. On the blog I write about building and maintaining data pipelines and the infrastructure behind them.
+  - On the blog I write about building and maintaining data pipelines and the infrastructure behind them.
 where: Kathmandu, Nepal
 resume: /static/resume.pdf
 experience:
