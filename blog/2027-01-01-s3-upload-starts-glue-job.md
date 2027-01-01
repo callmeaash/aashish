@@ -3,7 +3,6 @@ title: How an S3 upload starts a Glue job
 date: 2027-01-01
 summary: S3 cannot start a Glue job directly, and neither can an EventBridge rule. The upload becomes an event, a rule matches it, and the rule starts a Glue workflow that runs the job. The full path, with the settings that are easy to miss.
 tags: [aws, s3, eventbridge, glue]
-draft: true
 ---
 
 S3 cannot start a Glue job directly, and neither can an EventBridge rule. The upload becomes an event, a rule matches it, and the rule starts a Glue workflow that runs the job.
@@ -72,11 +71,4 @@ The target of the rule is the workflow. The rule needs a role that is allowed to
 - **The folder filter is not optional.** Without the `prefix` line, the cleaned file written to `curated/` is also a new object in the same bucket, so the job starts again, forever.
 - **Many files at once.** With `BatchSize=1`, ten files uploaded together mean ten starts. A job allows one run at a time by default, and a start beyond that limit returns an error. A larger batch size with a short window turns the ten uploads into one run.
 - **The event only starts the workflow.** The job should work out by itself which files are new, for example with job bookmarks, and not expect to be told the file name.
-- **Delivery is not guaranteed.** The Glue documentation says so directly. A scheduled run once a day that picks up anything left over is a cheap safety net.
-
-## Sources
-
-- [Starting an AWS Glue workflow with an Amazon EventBridge event](https://docs.aws.amazon.com/glue/latest/dg/starting-workflow-eventbridge.html)
-- [Enabling Amazon EventBridge for an S3 bucket](https://docs.aws.amazon.com/AmazonS3/latest/userguide/enable-event-notifications-eventbridge.html)
-- [Amazon EventBridge targets](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-targets.html)
-- [Comparison operators in event patterns](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-create-pattern-operators.html)
+- **Delivery is not guaranteed.** AWS does not promise that every event arrives. A scheduled run once a day that picks up anything left over is a cheap safety net.
